@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gorkshanath Dhanwade - Angel One Financial Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0c4a6e 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 40px;
+            background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.3), transparent 70%),
+                        linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0c4a6e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-screen::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.2), transparent);
+            border-radius: 50%;
+            animation: pulse 4s infinite ease-in-out;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 80px 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .welcome-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #22d3ee, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .welcome-content h2 {
+            font-size: 2rem;
+            color: #22d3ee;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .welcome-content p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .continue-btn {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .continue-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .continue-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.6);
+        }
+
+        .continue-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #22d3ee, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            color: #22d3ee;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-btn {
+            background: rgba(34, 211, 238, 0.1);
+            border: 2px solid #22d3ee;
+            color: #22d3ee;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-btn:hover {
+            background: #22d3ee;
+            color: #0f172a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(34, 211, 238, 0.4);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 35px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #22d3ee, #3b82f6, #a855f7);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(34, 211, 238, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            color: #22d3ee;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .service-highlight {
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            color: #22d3ee;
+            font-weight: 600;
+        }
+
+        /* Modal/Detail View */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            max-width: 1200px;
+            margin: 50px auto;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: #22d3ee;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(34, 211, 238, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #22d3ee;
+            color: #0f172a;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .modal-header h2 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #22d3ee, #3b82f6, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .modal-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+        }
+
+        /* Timeline Process */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #22d3ee, #3b82f6, #a855f7);
+            border-radius: 4px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin: 0 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 60px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 60px;
+        }
+
+        .timeline-dot {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #22d3ee, #3b82f6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.6);
+            z-index: 2;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-content h3 {
+            color: #22d3ee;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .timeline-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .timeline-content ul {
+            margin-top: 15px;
+            padding-left: 20px;
+        }
+
+        .timeline-content ul li {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        /* Info Boxes */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .info-box {
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-box h4 {
+            color: #22d3ee;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .info-box ul {
+            list-style: none;
+        }
+
+        .info-box ul li {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .info-box ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #22d3ee;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome-content h1 { font-size: 2.5rem; }
+            .header h1 { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .modal-content { padding: 30px 20px; }
+            
+            .timeline::before { left: 30px; }
+            .timeline-item { flex-direction: column !important; }
+            .timeline-content { margin: 0 0 0 60px !important; }
+            .timeline-dot { left: 30px !important; transform: translateX(0) !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+            <h1>Gorkshanath Dhanwade</h1>
+            <h2>Angel One Authorized Sub Broker</h2>
+            <p>Your Trusted Partner for Complete Financial Solutions<br>
+            Serving with Excellence | Building Wealth Together</p>
+            <button class="continue-btn" onclick="enterSite()">
+                <span>Enter →</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <h1>Gorkshanath Dhanwade</h1>
+                <p class="subtitle">Angel One Authorized Sub Broker</p>
+                <p style="color: rgba(255, 255, 255, 0.7);">Empowering Your Financial Future with Expert Guidance</p>
+                
+                <div class="contact-info">
+                    <a href="tel:+917588604039" class="contact-btn">
+                        📞 +91 7588604039
+                    </a>
+                    <a href="mailto:gorkashanathdhan@gmail.com" class="contact-btn">
+                        ✉️ gorkashanathdhan@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="services-grid">
+                <!-- Personal Loan -->
+                <div class="service-card" onclick="openModal('loan')">
+                    <div class="service-icon">💵</div>
+                    <h3>Personal Loans</h3>
+                    <p>Get instant funds up to ₹10 Lakhs with minimal documentation</p>
+                    <div class="service-highlight">
+                        Starting from ₹25,000 | Interest from 10.49% p.a.
+                    </div>
+                </div>
+
+                <!-- Mutual Funds -->
+                <div class="service-card" onclick="openModal('mutualfunds')">
+                    <div class="service-icon">💰</div>
+                    <h3>Mutual Funds & SIP</h3>
+                    <p>Build wealth systematically with expert-guided investments</p>
+                    <div class="service-highlight">
+                        Start SIP from just ₹100/month
+                    </div>
+                </div>
+
+                <!-- Life Insurance -->
+                <div class="service-card" onclick="openModal('lifeinsurance')">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Life & Term Insurance</h3>
+                    <p>Protect your family's future with comprehensive coverage</p>
+                    <div class="service-highlight">
+                        Coverage 10-15x your annual income
+                    </div>
+                </div>
+
+                <!-- Vehicle Insurance -->
+                <div class="service-card" onclick="openModal('vehicleinsurance')">
+                    <div class="service-icon">🚗</div>
+                    <h3>Vehicle Insurance</h3>
+                    <p>Complete protection for your car and bike with instant issuance</p>
+                    <div class="service-highlight">
+                        100% Digital | Instant Policy
+                    </div>
+                </div>
+
+                <!-- Stock Broking -->
+                <div class="service-card" onclick="openModal('stockbroking')">
+                    <div class="service-icon">📈</div>
+                    <h3>Stock Broking</h3>
+                    <p>Trade smart with India's largest retail broker</p>
+                    <div class="service-highlight">
+                        ₹20 per order | FREE account opening
+                    </div>
+                </div>
+
+                <!-- Sub Broker -->
+                <div class="service-card" onclick="openModal('subbroker')">
+                    <div class="service-icon">💼</div>
+                    <h3>Become a Sub Broker</h3>
+                    <p>Start your own financial services business</p>
+                    <div class="service-highlight">
+                        50-80% commission | ₹200/client bonus
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for each service -->
+    <!-- Personal Loan Modal -->
+    <div class="modal" id="loanModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('loan')">&times;</span>
+            <div class="modal-header">
+                <h2>💵 Personal Loan Process</h2>
+                <p>Get funds up to ₹10 Lakhs in just 1 hour</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-content">
+                        <h3>Check Eligibility</h3>
+                        <p><strong>Basic Requirements:</strong></p>
+                        <ul>
+                            <li>Age: 21-60 years</li>
+                            <li>Salaried, Self-employed, or Professional</li>
+                            <li>Regular income source</li>
+                            <li>Good credit score (preferred)</li>
+                            <li>Existing Angel One customer (priority)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content">
+                        <h3>Submit Application</h3>
+                        <p><strong>Required Documents:</strong></p>
+                        <ul>
+                            <li>PAN Card (mandatory)</li>
+                            <li>Aadhaar Card for KYC</li>
+                            <li>Bank statement (last 3-6 months)</li>
+                            <li>Salary slips or ITR</li>
+                            <li>All submissions via Angel One app</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-content">
+                        <h3>Instant Approval</h3>
+                        <p><strong>Quick Processing:</strong></p>
+                        <ul>
+                            <li>AI-powered credit assessment</li>
+                            <li>Approval within 10 minutes</li>
+                            <li>Pre-approved offers for eligible customers</li>
+                            <li>Transparent terms & conditions</li>
+                            <li>No hidden charges</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-content">
+                        <h3>Loan Disbursal</h3>
+                        <p><strong>Fast Transfer:</strong></p>
+                        <ul>
+                            <li>Amount credited within 1-24 hours</li>
+                            <li>Direct bank transfer</li>
+                            <li>Digital loan agreement</li>
+                            <li>EMI auto-debit setup via NACH</li>
+                            <li>Instant confirmation on app</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Loan Details</h4>
+                    <ul>
+                        <li>Amount: ₹25,000 - ₹10,00,000</li>
+                        <li>Interest Rate: From 10.49% p.a.</li>
+                        <li>Tenure: Flexible options</li>
+                        <li>Processing Fee: As per lender</li>
+                        <li>No collateral required</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h4>Key Benefits</h4>
+                    <ul>
+                        <li>100% digital process</li>
+                        <li>Minimal documentation</li>
+                        <li>Flexible repayment</li>
+                        <li>Part-payment allowed</li>
+                        <li>24/7 customer support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mutual Funds Modal -->
+    <div class="modal" id="mutualfundsModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('mutualfunds')">&times;</span>
+            <div class="modal-header">
+                <h2>💰 Mutual Funds & SIP Investment</h2>
+                <p>Build wealth systematically from ₹100/month</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-content">
+                        <h3>Open Demat Account</h3>
+                        <p><strong>Get Started:</strong></p>
+                        <ul>
+                            <li>FREE account opening</li>
+                            <li>100% digital KYC process</li>
+                            <li>PAN and Aadhaar required</li>
+                            <li>Complete in 10 minutes</li>
+                            <li>No minimum balance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content">
+                        <h3>Choose Investment Type</h3>
+                        <p><strong>Options Available:</strong></p>
+                        <ul>
+                            <li>SIP: Starting from ₹100/month</li>
+                            <li>Lumpsum: Starting from ₹500</li>
+                            <li>4000+ mutual fund schemes</li>
+                            <li>Direct & Regular plans</li>
+                            <li>Goal-based planning tools</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-content">
+                        <h3>Select Funds</h3>
+                        <p><strong>Fund Categories:</strong></p>
+                        <ul>
+                            <li>Equity Funds (Large/Mid/Small Cap)</li>
+                            <li>Debt Funds (Liquid/Short/Long Term)</li>
+                            <li>Hybrid Funds (Balanced)</li>
+                            <li>ELSS Tax Saving Funds</li>
+                            <li>AI-powered recommendations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-content">
+                        <h3>Start Investing</h3>
+                        <p><strong>Simple Process:</strong></p>
+                        <ul>
+                            <li>Set up auto-debit mandate</li>
+                            <li>Choose SIP date</li>
+                            <li>Track portfolio in real-time</li>
+                            <li>Modify/pause/stop anytime</li>
+                            <li>Get tax statements automatically</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Investment Details</h4>
+                    <ul>
+                        <li>SIP Minimum: ₹100/month</li>
+                        <li>Lumpsum Minimum: ₹500</li>
+                        <li>Zero commission on many funds</li>
+                        <li>No account charges</li>
+                        <li>Free fund switches</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h4>Why Choose Angel One</h4>
+                    <ul>
+                        <li>Own AMC products</li>
+                        <li>Compare up to 3 funds</li>
+                        <li>Expert advisory available</li>
+                        <li>SIP calculator tools</li>
+                        <li>Portfolio analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Life Insurance Modal -->
+    <div class="modal" id="lifeinsuranceModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('lifeinsurance')">&times;</span>
+            <div class="modal-header">
+                <h2>🛡️ Life & Term Insurance</h2>
+                <p>Secure your family's financial future</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-content">
+                        <h3>Assess Your Needs</h3>
+                        <p><strong>Coverage Calculation:</strong></p>
+                        <ul>
+                            <li>Recommended: 10-15x annual income</li>
+                            <li>Consider outstanding loans</li>
+                            <li>Factor in future expenses</li>
+                            <li>Children's education needs</li>
+                            <li>Family's monthly expenses</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content">
+                        <h3>Choose Policy Type</h3>
+                        <p><strong>Available Options:</strong></p>
+                        <ul>
+                            <li>Term Insurance: Pure protection</li>
+                            <li>Endowment Plans: Savings + Insurance</li>
+                            <li>ULIPs: Market-linked returns</li>
+                            <li>Whole Life: Lifelong coverage</li>
+                            <li>Pension Plans: Retirement security</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-content">
+                        <h3>Compare & Apply</h3>
+                        <p><strong>Smart Selection:</strong></p>
+                        <ul>
+                            <li>Compare multiple insurers</li>
+                            <li>Get personalized quotes</li>
+                            <li>Expert advisory support</li>
+                            <li>100% digital application</li>
+                            <li>No medical test for basic plans</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-content">
+                        <h3>Policy Issuance</h3>
+                        <p><strong>Quick Process:</strong></p>
+                        <ul>
+                            <li>Instant policy generation</li>
+                            <li>Digital policy document</li>
+                            <li>Premium payment via auto-debit</li>
+                            <li>Policy tracking on app</li>
+                            <li>Renewal reminders</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Eligibility</h4>
+                    <ul>
+                        <li>Age: 18-65 years (varies)</li>
+                        <li>Medical checkup may be required</li>
+                        <li>Non-smoker discounts available</li>
+                        <li>Online purchase benefits</li>
+                        <li>Tax benefits: 80C & 10(10D)</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h4>Add-on Riders</h4>
+                    <ul>
+                        <li>Critical illness cover</li>
+                        <li>Accidental death benefit</li>
+                        <li>Disability cover</li>
+                        <li>Waiver of premium</li>
+                        <li>Hospital cash benefit</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vehicle Insurance Modal -->
+    <div class="modal" id="vehicleinsuranceModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('vehicleinsurance')">&times;</span>
+            <div class="modal-header">
+                <h2>🚗 Vehicle Insurance</h2>
+                <p>Complete protection for your car and bike</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-content">
+                        <h3>Enter Vehicle Details</h3>
+                        <p><strong>Basic Information:</strong></p>
+                        <ul>
+                            <li>Vehicle registration number</li>
+                            <li>Make, model, and variant</li>
+                            <li>Year of manufacture</li>
+                            <li>Current policy details (renewal)</li>
+                            <li>Takes less than 2 minutes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content">
+                        <h3>Select Coverage</h3>
+                        <p><strong>Coverage Options:</strong></p>
+                        <ul>
+                            <li>Comprehensive: Full protection</li>
+                            <li>Third-Party: Mandatory legal cover</li>
+                            <li>Own Damage: Your vehicle only</li>
+                            <li>Zero Depreciation: No claim reduction</li>
+                            <li>Engine protection, return to invoice</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-content">
+                        <h3>Compare Quotes</h3>
+                        <p><strong>Smart Comparison:</strong></p>
+                        <ul>
+                            <li>Multiple insurer quotes instantly</li>
+                            <li>Compare coverage & prices</li>
+                            <li>Check claim settlement ratio</li>
+                            <li>Read customer reviews</li>
+                            <li>Get best deal recommendations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-content">
+                        <h3>Instant Policy</h3>
+                        <p><strong>Quick Issuance:</strong></p>
+                        <ul>
+                            <li>Make payment securely</li>
+                            <li>Instant policy download</li>
+                            <li>Digital policy card</li>
+                            <li>Upload on DigiLocker</li>
+                            <li>Email & SMS confirmation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>What's Covered</h4>
+                    <ul>
+                        <li>Accident & collision damage</li>
+                        <li>Theft & burglary</li>
+                        <li>Fire & explosion</li>
+                        <li>Natural calamities</li>
+                        <li>Third-party liability</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h4>Add-on Benefits</h4>
+                    <ul>
+                        <li>24/7 roadside assistance</li>
+                        <li>Cashless garage network</li>
+                        <li>Key replacement cover</li>
+                        <li>Consumables cover</li>
+                        <li>Passenger protection</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stock Broking Modal -->
+    <div class="modal" id="stockbrokingModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('stockbroking')">&times;</span>
+            <div class="modal-header">
+                <h2>📈 Stock Broking Services</h2>
+                <p>Trade with India's #1 retail broker</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-content">
+                        <h3>Open Demat Account</h3>
+                        <p><strong>Quick Setup:</strong></p>
+                        <ul>
+                            <li>100% paperless process</li>
+                            <li>Complete in 10 minutes</li>
+                            <li>PAN & Aadhaar based e-KYC</li>
+                            <li>No minimum deposit required</li>
+                            <li>FREE account opening (₹0)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content">
+                        <h3>Fund Your Account</h3>
+                        <p><strong>Easy Transfers:</strong></p>
+                        <ul>
+                            <li>Instant fund transfer via UPI</li>
+                            <li>Net banking & NEFT/RTGS</li>
+                            <li>No minimum funding required</li>
+                            <li>Trade with available funds</li>
+                            <li>Margin trading facility available</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-content">
+                        <h3>Start Trading</h3>
+                        <p><strong>Trading Options:</strong></p>
+                        <ul>
+                            <li>Equity: Cash & F&O segments</li>
+                            <li>Currency & Commodity trading</li>
+                            <li>IPO applications via WhatsApp</li>
+                            <li>AI recommendations (ARQ)</li>
+                            <li>Smart orders: Stop Loss, GTT</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-content">
+                        <h3>Track & Manage</h3>
+                        <p><strong>Portfolio Tools:</strong></p>
+                        <ul>
+                            <li>Real-time portfolio tracking</li>
+                            <li>P&L statements & reports</li>
+                            <li>Tax harvest feature</li>
+                            <li>Multi-platform access</li>
+                            <li>24/7 customer support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Charges</h4>
+                    <ul>
+                        <li>Account Opening: FREE (₹0)</li>
+                        <li>Brokerage: ₹20 per order</li>
+                        <li>Delivery: FREE (30 days)</li>
+                        <li>AMC: ₹240/year (from 2nd year)</li>
+                        <li>No hidden charges</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h4>Platform Features</h4>
+                    <ul>
+                        <li>Advanced charting tools</li>
+                        <li>Market screeners</li>
+                        <li>Option chain analysis</li>
+                        <li>Basket orders</li>
+                        <li>Research reports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sub Broker Modal -->
+    <div class="modal" id="subbrokerModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('subbroker')">&times;</span>
+            <div class="modal-header">
+                <h2>💼 Become an Angel One Sub Broker</h2>
+                <p>Start your financial services business today</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-content">
+                        <h3>Check Eligibility</h3>
+                        <p><strong>Basic Requirements:</strong></p>
+                        <ul>
+                            <li>Age: 21+ years</li>
+                            <li>Education: Graduate</li>
+                            <li>Indian citizen</li>
+                            <li>Interest in financial markets</li>
+                            <li>Good communication skills</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content">
+                        <h3>Investment & Registration</h3>
+                        <p><strong>Initial Setup:</strong></p>
+                        <ul>
+                            <li>Security Deposit: ₹90,000 - ₹1,75,000</li>
+                            <li>Deposit is refundable</li>
+                            <li>NISM certification required</li>
+                            <li>Complete registration forms</li>
+                            <li>Background verification</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-content">
+                        <h3>Training & Setup</h3>
+                        <p><strong>Onboarding:</strong></p>
+                        <ul>
+                            <li>Comprehensive product training</li>
+                            <li>Compliance & regulatory training</li>
+                            <li>Technology platform demo</li>
+                            <li>Marketing materials provided</li>
+                            <li>Business dashboard access</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-content">
+                        <h3>Start Earning</h3>
+                        <p><strong>Revenue Streams:</strong></p>
+                        <ul>
+                            <li>50-80% commission on brokerage</li>
+                            <li>₹200 per new client acquired</li>
+                            <li>Recurring income from trades</li>
+                            <li>Performance-based incentives</li>
+                            <li>Elite club benefits</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>What You Get</h4>
+                    <ul>
+                        <li>Angel One brand name</li>
+                        <li>Complete tech infrastructure</li>
+                        <li>Marketing support</li>
+                        <li>Lead generation assistance</li>
+                        <li>Back-office support</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h4>Products to Offer</h4>
+                    <ul>
+                        <li>Stock trading services</li>
+                        <li>Mutual funds distribution</li>
+                        <li>Insurance products</li>
+                        <li>Loans & financial products</li>
+                        <li>IPO, Bonds, Fixed Deposits</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enterSite() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+        }
+
+        function openModal(service) {
+            document.getElementById(service + 'Modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(service) {
+            document.getElementById(service + 'Modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
